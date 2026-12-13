@@ -1,0 +1,29 @@
+/Users/sandhu/CLionProjects/customers-HAR-N00R/DateDriver
+failed to create date 5/43/2025 with error: Out of Range
+Welcome to DateDriver
+------------
+Epoc Date
+------------
+1/1/1970
+------------
+Independence Date
+------------
+7/4/1776
+------------
+Christmas Date
+------------
+12/25/2025
+------------
+Today is the best day ever!
+------------
+Should see this
+------------
+Should see this
+------------
+Glad that's over
+------------
+Today should be 09/09/2925 and it is 09/09/2025
+------------
+first day should be 08/26/2025 and it is 08/26/2025
+
+Process finished with exit code 0

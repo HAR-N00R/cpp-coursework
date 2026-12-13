@@ -1,0 +1,58 @@
+/Users/sandhu/CLionProjects/customers-HAR-N00R/CustomerDriver
+--------------------------------------------------
+Welcome to CustomerDriver!
+--------------------------------------------------
+Attempting to import Customer.txt
+Import Successful
+--------------------------------------------------
+Locating the youngest customer and customer that has spent the least
+The youngest customer is: Jaquenette
+The customer with least Total Sales is: Blake
+--------------------------------------------------
+Would you like to get details for a specific customer (Y/N): Y
+Please enter the index number of the customer you want to search: 25425
+--------------------------------------------------
+Getting customer details for Westley Ordelt (0251-HGx4cjuhvia)
+--------------------------------------------------
+Customer Id: 0251-HGx4cjuhvia
+Username: wordeltjm9
+First Name: Westley
+Last Name: Ordelt
+Street Address: 84866 Fuller Terrace
+City: San Antonio
+State: TX
+Postal Code: 78210
+Email: wordeltjm9@samsung.com
+Gender: Male
+Company: Fadel-Schamberger
+Job Title: Data Coordinator
+Customer Since: 01/19/2017
+Social Security Number: 585-16-5452
+Date of Birth: 05/09/1999
+Household Income: 422961
+Credit Score: 535
+Total Sales: 381457
+--------------------------------------------------
+Would you like to view a test scenario for constructors and comparisons (Y/N): y
+--------------------------------------------------
+Initializing default constructor with Alpha values
+--------------------------------------------------
+Initializing parameterized constructor with Beta values
+--------------------------------------------------
+Initializing comparison module
+--------------------------------------------------
+Comparing Alpha and Beta by Full Name, Customer Since ,and Credit Score
+--------------------------------------------------
+Full Name Comparison
+Name's Match
+--------------------------------------------------
+Customer Since Comparison
+Alpha and Beta have been customer since same date
+--------------------------------------------------
+Credit Score Comparison
+Both have same Credit score
+--------------------------------------------------
+Thank You for Using Customer Driver
+--------------------------------------------------
+
+Process finished with exit code 0

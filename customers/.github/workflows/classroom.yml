@@ -1,0 +1,83 @@
+name: Autograding
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ✅ Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🔍 Show tool versions
+        run: |
+          cmake --version
+          g++ --version
+          ninja --version
+
+      - name: 🛠 Configure CMake
+        run: cmake -S . -B . -G Ninja
+
+      - name: 🧪 DateTests (30 pts)
+        run: cmake --build . --target DateTests && ./DateTests
+        continue-on-error: true
+        id: run_date
+
+      - name: 🧪 CustomerTests (30 pts)
+        run: cmake --build . --target CustomerTests && ./CustomerTests
+        continue-on-error: true
+        id: run_customer
+
+      - name: 🧮 Calculate total score
+        run: |
+          SCORE=0
+          [[ "${{ steps.run_date.outcome }}" == "success" ]] && SCORE=$((SCORE+30))
+          [[ "${{ steps.run_customer.outcome }}" == "success" ]] && SCORE=$((SCORE+30))
+          echo "SCORE=$SCORE" >> $GITHUB_ENV
+
+      - name: 📊 Score Summary
+        run: |
+          echo "👉 Auto-Graded Score: ${{ env.SCORE }}/60"
+          [[ "${{ steps.run_date.outcome }}" == "success" ]] \
+            && echo "DateTests     : 30/30 ✅" \
+            || echo -e "\033[31mDateTests     : 0/30 ❌\033[0m"
+          
+          [[ "${{ steps.run_customer.outcome }}" == "success" ]] \
+            && echo "CustomerTests : 30/30 ✅" \
+            || echo -e "\033[31mCustomerTests : 0/30 ❌\033[0m"
+          
+          if [ "${{ env.SCORE }}" -eq 60 ]; then
+            echo -e "🎉🎉 \033[32mPerfect Score! Great job!\033[0m 🎉🎉"
+          fi
+
+      - name: 🏷️ Generate Points Badge
+        uses: markpatterson27/points-bar@v1
+        with:
+          points: ${{ env.SCORE }}/60
+          path: .github/badges/points-bar.svg
+          label: Score
+
+      - name: 🚀 Push badge to badges branch
+        if: always()
+        run: |
+          cp .github/badges/points-bar.svg points-bar.svg
+          
+          git clone --single-branch --branch badges https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} temp-badges || (
+            git clone https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} temp-badges && \
+            cd temp-badges && git checkout --orphan badges
+          )
+          
+          cd temp-badges
+          
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          
+          mkdir -p .github/badges
+          mv ../points-bar.svg .github/badges/points-bar.svg
+          
+          git add .github/badges/points-bar.svg
+          git commit -m "Update points badge" || echo "No changes to commit"
+          git push origin badges
